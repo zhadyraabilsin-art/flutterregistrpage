@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registr Page</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* AppBar (Colors.lightBlueAccent) */
+    .app-bar {
+      background-color: #40c4ff;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .app-bar-title {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    /* Body */
+    .content {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 30px;
+    }
+
+    .spacer-20 { height: 20px; }
+    .spacer-30 { height: 30px; }
+
+    .field-padding {
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    /* Rounded Input Fields */
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .rounded-input {
+      width: 100%;
+      height: 56px;
+      padding: 0 44px;
+      border-radius: 20px;
+      font-size: 16px;
+      color: #000000;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .rounded-input::placeholder {
+      color: #9e9e9e;
+    }
+
+    .name-input {
+      border: 1px solid rgb(10, 135, 193);
+    }
+
+    .name-input:focus {
+      border: 2px solid rgb(10, 135, 193);
+    }
+
+    .phone-input {
+      border: 1px solid #000000;
+    }
+
+    .phone-input:focus {
+      border: 2px solid #40c4ff;
+    }
+
+    .prefix-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 24px;
+      pointer-events: none;
+    }
+
+    .icon-light-blue {
+      color: #40c4ff;
+    }
+
+    .icon-grey {
+      color: #9e9e9e;
+    }
+
+    .suffix-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #ff5252; /* Colors.redAccent */
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 50%;
+    }
+
+    .suffix-btn:hover {
+      background-color: rgba(255, 82, 82, 0.1);
+    }
+
+    .helper-text {
+      color: #9e9e9e;
+      font-size: 13px;
+      margin-top: 4px;
+      margin-left: 4px;
+    }
+
+    /* Email Address Row */
+    .icon-row {
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .big-grey-icon {
+      color: #9e9e9e;
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .email-label {
+      margin-left: 20px;
+      color: #9e9e9e;
+      font-size: 15px;
+    }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 12px;
+    }
+
+    /* Country Dropdown */
+    .country-select {
+      margin-left: 20px;
+      flex: 1;
+      height: 56px;
+      padding: 0 12px;
+      border: 1px solid #000000;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #000000;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .country-select:invalid {
+      color: #757575;
+    }
+
+    /* Life story */
+    .lifestory-input {
+      width: 100%;
+      padding: 46px 16px;
+      border: 1px solid #000000;
+      border-radius: 5px;
+      font-size: 16px;
+      color: #000000;
+      outline: none;
+    }
+
+    .lifestory-input::placeholder {
+      color: #9e9e9e;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 12px;
+      color: #757575;
+      margin-top: 4px;
+      padding-right: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- AppBar -->
+    <header class="app-bar">
+      <span class="app-bar-title">Registr Page</span>
+    </header>
+
+    <!-- Body -->
+    <main class="content">
+      <div class="spacer-20"></div>
+
+      <!-- _textfilling() -->
+      <div class="field-padding">
+        <div class="input-wrapper">
+          <span class="material-icons prefix-icon icon-light-blue">person</span>
+          <input
+            type="text"
+            id="nameInput"
+            class="rounded-input name-input"
+            placeholder="What do people call you?"
+          />
+          <button class="suffix-btn" onclick="document.getElementById('nameInput').value = ''" title="Clear">
+            <span class="material-icons">delete</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="spacer-20"></div>
+
+      <!-- _filling() -->
+      <div class="field-padding">
+        <div class="input-wrapper">
+          <span class="material-icons prefix-icon icon-grey">phone</span>
+          <input
+            type="tel"
+            id="phoneInput"
+            class="rounded-input phone-input"
+            placeholder="Phone Number"
+          />
+          <button class="suffix-btn" onclick="document.getElementById('phoneInput').value = ''" title="Clear">
+            <span class="material-icons">delete</span>
+          </button>
+        </div>
+        <div class="helper-text">Phone format: (XXX)XXX-XXXX</div>
+      </div>
+
+      <div class="spacer-30"></div>
+
+      <!-- _emailAddress() -->
+      <div class="icon-row">
+        <span class="material-icons big-grey-icon">email</span>
+        <span class="email-label">Email Address</span>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="spacer-30"></div>
+
+      <!-- _countryFilling() -->
+      <div class="icon-row">
+        <span class="material-icons big-grey-icon">map</span>
+        <select class="country-select" required>
+          <option value="" disabled selected hidden>Country</option>
+          <option value="Kazakhstan">Kazakhstan</option>
+          <option value="Turkey">Turkey</option>
+          <option value="USA">USA</option>
+          <option value="Kyrgyzstan">Kyrgyzstan</option>
+        </select>
+      </div>
+
+      <div class="spacer-30"></div>
+
+      <!-- _lifestory() -->
+      <div class="field-padding">
+        <input
+          type="text"
+          id="lifeInput"
+          maxlength="40"
+          class="lifestory-input"
+          placeholder="Life story"
+          oninput="document.getElementById('charCount').textContent = this.value.length + '/40'"
+        />
+        <div class="char-counter" id="charCount">0/40</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
